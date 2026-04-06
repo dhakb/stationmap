@@ -1,0 +1,58 @@
+{
+  "name": "stationmap",
+  "private": true,
+  "version": "0.1.0",
+  "description": "StationMap — station, globe, host/listener audio",
+  "main": "electron/main.cjs",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev:server": "npm run start -w server",
+    "dev:client": "npm run dev -w client",
+    "dev:electron": "cross-env ELECTRON_DEV=1 electron .",
+    "dev": "concurrently -k \"npm run dev:server\" \"npm run dev:client\" \"wait-on tcp:127.0.0.1:5173 tcp:127.0.0.1:3847 && npm run dev:electron\"",
+    "build:client": "npm run build -w client",
+    "build": "npm run build:client && electron-builder",
+    "pack": "npm run build:client && electron-builder --dir"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "stationmap.app",
+    "productName": "StationMap",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "client/dist/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.music",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ]
+    }
+  }
+}
